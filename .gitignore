@@ -1,0 +1,9 @@
+dist/
+.venv/
+.testchrome/
+private/
+*.log
+.DS_Store
+
+__pycache__/
+*.pyc

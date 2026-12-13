@@ -1,0 +1,64 @@
+Tabloom @VERSION@  |  外部试用版  |  English below
+
+通过已授权的 Chrome 站点向本地脚本返回指定 JSON 字段。示例只查询公开数据，无需登录。
+支持 Google Chrome 116+，macOS（Apple 芯片或 Intel）、Windows x64、Linux x64。
+
+1  完整解压到准备长期保留的目录，在该目录打开终端。安装后不要移动目录。
+   本试用版未经发布者签名或公证。如果系统拦截运行，请联系邀请人，勿关闭系统安全保护。
+   若已安装其他 Tabloom 版本，请先确认要切换版本。安装会替换当前用户的配套程序注册。
+
+2  在终端运行对应命令，不需要管理员权限。
+   macOS / Linux     sh tabloom.sh install
+   Windows PowerShell     .\tabloom.cmd install
+
+3  在 Google Chrome 打开 chrome://extensions，开启开发者模式，点击「加载已解压的扩展程序」，
+   选择本目录内的 extension 文件夹。核对 Tabloom ID 为 @ID@。
+
+4  点击扩展菜单里的 Tabloom，选择 Import rules，打开 demo.json。核对只有一个 GET 请求，
+   目标是 jsonplaceholder.typicode.com。点击 Save and enable，允许该站点，等待 Connected。
+
+5  回到同一终端验证。
+   macOS / Linux     sh tabloom.sh demo
+   Windows PowerShell     .\tabloom.cmd demo
+   返回的 data 中应有 id 为 1 的一条记录，包含 title 和 completed。测试需要联网。
+   如果提示 forbidden，核对扩展 ID，重新运行安装命令，再点 Retry。
+   若显示连接异常，请确认只在一个 Chrome 配置中启用，并检查本机端口 17863 是否被占用。
+
+注意  保存即启用，关闭网页或重启 Chrome 后规则仍有效。同一系统用户下运行的程序都能调用
+已启用的规则。POST 规则可能更改站点数据或上传文件。请只导入信任的规则，不要填入任何密钥。
+可随时点 Pause all 暂停，或 Delete 删除规则。技术说明见 RULES.md，隐私说明见 PRIVACY.md。
+
+卸载  在 Chrome 中移除扩展，把第 2 步的 install 改成 uninstall 运行，再删除解压目录。
+反馈  请提供操作系统、Chrome 版本、出错步骤和脱敏错误信息。不要发送登录信息或会话文件。
+
+-----------------------------------------------------------------------
+
+Tabloom @VERSION@  |  External trial
+
+Share selected JSON fields with local scripts. The read-only demo uses public data and needs no login.
+Requires Google Chrome 116+ on macOS (Apple silicon or Intel), Windows x64 or Linux x64.
+
+1  Extract the whole archive to a permanent folder. Open a terminal in that folder. Keep it in place.
+   This trial has no publisher signature or notarization. If blocked, contact your inviter. Keep OS
+   protections enabled. Installation replaces any existing Tabloom registration for this OS user.
+2  Run one command as your regular user.
+   macOS / Linux          sh tabloom.sh install
+   Windows PowerShell     .\tabloom.cmd install
+3  Open chrome://extensions in Google Chrome. Enable Developer mode and choose Load unpacked.
+   Select the extension subfolder. Verify the ID is @ID@.
+4  Open Tabloom from the extensions menu. Choose Import rules and select demo.json. Review the
+   single GET request to jsonplaceholder.typicode.com. Click Save and enable, allow access to
+   that site and wait for Connected.
+5  Run the demo in the same terminal.
+   macOS / Linux          sh tabloom.sh demo
+   Windows PowerShell     .\tabloom.cmd demo
+   Expect one row in data with id 1, title and completed. Internet access is required.
+   If forbidden, verify the ID, repeat installation and click Retry. Use one Chrome profile at
+   a time and check that another app has not taken local port 17863.
+
+Saving enables rules across browser restarts. Programs running as you can use enabled rules.
+POST rules can modify data or upload files. Only import trusted rules. Keep secrets out of rules.
+Use Pause all or Delete to stop access. See RULES.md and PRIVACY.md for details.
+
+To remove, delete the extension in Chrome, repeat step 2 with uninstall in place of install and
+delete the folder. Send your inviter only OS, Chrome version, steps and a redacted error message.

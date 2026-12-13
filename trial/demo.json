@@ -1,0 +1,10 @@
+[
+  {
+    "name": "demo",
+    "origin": "https://jsonplaceholder.typicode.com",
+    "method": "GET",
+    "path": "/todos/1",
+    "rows": "",
+    "fields": ["id", "title", "completed"]
+  }
+]

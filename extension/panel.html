@@ -1,0 +1,23 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Tabloom · Queries</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="panel.css"></head><body>
+<header><div class="wrap line"><img src="48.png" alt="" width="34" height="34"><strong>Tabloom</strong><span id="status">Offline</span><button id="retry" hidden>Retry</button></div></header>
+<main class="wrap">
+<div class="line heading"><h1>Queries</h1><button id="pause" hidden>Pause all</button><button id="add">New query</button><button id="import" class="primary">Import rules</button><input type="file" accept=".json,application/json" hidden id="file"></div>
+<p>Enabled queries stay available to local programs while Chrome is running, even when you close the site.</p>
+<div id="error" role="alert"></div><div id="notice" role="status"></div>
+<section id="editor" hidden>
+<h2 id="title">New query</h2>
+<div id="builder">
+<div class="cols"><label>Website origin<input id="origin" placeholder="https://example.org" spellcheck="false"></label><label>Query name<input id="name" placeholder="items" maxlength="40"></label></div>
+<label>GET path<input id="path" placeholder="/api/items" spellcheck="false"></label>
+<div class="cols"><label>Results path<input id="rows" placeholder="Root"></label><label>Return fields<input id="fields" placeholder="id, name"></label></div>
+</div>
+<div id="review"></div>
+<p>Review each path and field. Any program running as you can call enabled queries using your signed-in session. POST rules can change data or upload files. Only import trusted rules. Never include secrets.</p>
+<div class="line actions"><button id="reset">Cancel</button><button id="connect" class="primary">Save and enable</button></div>
+</section>
+<div id="saved"></div>
+<section id="empty" hidden><img src="48.png" alt="" width="42"><h2>No queries yet</h2><p>Import a JSON file or create a GET query to get started.</p></section>
+<details id="setup"><summary>Desktop companion setup</summary><p>Run this once from the folder containing the companion, then click Retry. Keep the executable in place.</p><code id="install"></code><p>Local connections only · 127.0.0.1:17863</p></details>
+</main><script type="module" src="panel.js"></script></body></html>
