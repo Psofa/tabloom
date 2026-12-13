@@ -1,10 +1,10 @@
-Tabloom @VERSION@  |  外部试用版  |  English below
+Tabloom @VERSION@  |  正式版  |  English below
 
 通过已授权的 Chrome 站点向本地脚本返回指定 JSON 字段。示例只查询公开数据，无需登录。
 支持 Google Chrome 116+，macOS（Apple 芯片或 Intel）、Windows x64、Linux x64。
 
 1  完整解压到准备长期保留的目录，在该目录打开终端。安装后不要移动目录。
-   本试用版未经发布者签名或公证。如果系统拦截运行，请联系邀请人，勿关闭系统安全保护。
+   桌面配套程序未经发布者签名或公证。如果系统拦截运行，请在 GitHub Issues 反馈，勿关闭系统安全保护。
    若已安装其他 Tabloom 版本，请先确认要切换版本。安装会替换当前用户的配套程序注册。
 
 2  在终端运行对应命令，不需要管理员权限。
@@ -33,13 +33,13 @@ Tabloom @VERSION@  |  外部试用版  |  English below
 
 -----------------------------------------------------------------------
 
-Tabloom @VERSION@  |  External trial
+Tabloom @VERSION@  |  Stable release
 
 Share selected JSON fields with local scripts. The read-only demo uses public data and needs no login.
 Requires Google Chrome 116+ on macOS (Apple silicon or Intel), Windows x64 or Linux x64.
 
 1  Extract the whole archive to a permanent folder. Open a terminal in that folder. Keep it in place.
-   This trial has no publisher signature or notarization. If blocked, contact your inviter. Keep OS
+   The desktop companion has no publisher signature or notarization. If blocked, report the issue on GitHub. Keep OS
    protections enabled. Installation replaces any existing Tabloom registration for this OS user.
 2  Run one command as your regular user.
    macOS / Linux          sh tabloom.sh install
@@ -61,4 +61,4 @@ POST rules can modify data or upload files. Only import trusted rules. Keep secr
 Use Pause all or Delete to stop access. See RULES.md and PRIVACY.md for details.
 
 To remove, delete the extension in Chrome, repeat step 2 with uninstall in place of install and
-delete the folder. Send your inviter only OS, Chrome version, steps and a redacted error message.
+delete the folder. Share on GitHub Issues only OS, Chrome version, steps and a redacted error message.

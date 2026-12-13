@@ -8,7 +8,7 @@ assert re.fullmatch('[a-p]{32}',eid)
 dist = root/'dist'
 dev = dist/'chrome-local'
 version = json.loads((dev/'manifest.json').read_text())['version']
-name = f'Tabloom-{version}-Trial'
+name = f'Tabloom-{version}'
 files = {}
 for target in ['darwin-arm64','darwin-amd64','linux-amd64','windows-amd64']:
     system, arch = target.split('-')
@@ -19,7 +19,7 @@ for target in ['darwin-arm64','darwin-amd64','linux-amd64','windows-amd64']:
 for f in extension_files:
     files['extension/'+f]=(dev/f).read_bytes()
 for f in ['START-HERE.txt','tabloom.sh','tabloom.cmd','demo.json']:
-    data=(root/'trial'/f).read_text().replace('@ID@',eid).replace('@VERSION@',version)
+    data=(root/'release'/f).read_text().replace('@ID@',eid).replace('@VERSION@',version)
     if f.endswith('.cmd'):
         data=data.replace('\n','\r\n')
     files[f]=data.encode()

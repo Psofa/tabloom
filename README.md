@@ -6,14 +6,14 @@ Persistent, site-specific JSON queries, and a companion for local scripts. The e
 
 ## Get started
 
-Download the **Tabloom Trial ZIP** from [Releases](https://github.com/Psofa/tabloom/releases/latest) and extract it to a permanent folder. Do not use GitHub’s automatic source archive for installation. The ZIP includes the Chrome extension, native companion, public demo and bilingual instructions. No Python or Go is required to try it.
+Download the **Tabloom-1.0.0.zip** from [Releases](https://github.com/Psofa/tabloom/releases/latest) and extract it to a permanent folder. Do not use GitHub’s automatic source archive for installation. The ZIP includes the Chrome extension, native companion, public demo and bilingual instructions. No Python or Go is required to use Tabloom.
 
 1. Open a terminal in the extracted folder. Run `sh tabloom.sh install` on macOS or Linux, or `.\tabloom.cmd install` in Windows PowerShell.
 2. Open `chrome://extensions`, enable Developer mode and choose **Load unpacked**. Select the extracted **extension** folder.
 3. Open Tabloom, import `demo.json`, review the public GET request and choose **Save and enable**. Allow the demo site. Run `sh tabloom.sh demo` or `.\tabloom.cmd demo`.
 4. Domains start collapsed. Click a domain to inspect its rules. Tabloom remembers your choice. Collapsing a group leaves its rules active.
 
-Supports Chrome 116+ on Apple silicon and Intel Macs, Windows x64 and Linux x64. Trial binaries have no publisher signature or notarization. Keep OS protections enabled. Registration replaces an existing Tabloom host for the current user. To uninstall, remove the extension and run the install command with `uninstall` instead of `install` before deleting the folder.
+Supports Chrome 116+ on Apple silicon and Intel Macs, Windows x64 and Linux x64. Desktop binaries have no publisher signature or notarization. Keep OS protections enabled. Registration replaces an existing Tabloom host for the current user. To uninstall, remove the extension and run the install command with `uninstall` instead of `install` before deleting the folder.
 
 **Access** — Local programs running as you can use all enabled rules, including POST operations that change data or upload files. Only enable trusted rules. See [Privacy](PRIVACY.md).
 
@@ -63,7 +63,7 @@ The CLI reads a per-connection local capability from ~/.tabloom/session, sends a
 
 ## Distribution
 
-Run `python3 package_trial.py` to build the trial ZIP and SHA-256 checksum in dist/. The build uses a fixed public key for a stable extension ID. It includes only explicitly named files. Never package your working directory, browser profile, session file or personal rules.
+Run `python3 package_release.py` to build the release ZIP and SHA-256 checksum in dist/. The build uses a fixed public key for a stable extension ID. It includes only explicitly named files. Never package your working directory, browser profile, session file or personal rules.
 
 ## Tests
 

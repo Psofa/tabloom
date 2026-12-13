@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Tabloom — Local JSON Bridge",
-  "version": "0.3.2",
+  "version": "1.0.0",
   "minimum_chrome_version": "116",
   "description": "Connect approved HTTPS queries to local scripts and AI tools. Choose fields and manage persistent rules for each site.",
   "permissions": [

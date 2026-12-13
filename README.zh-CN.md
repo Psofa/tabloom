@@ -6,7 +6,7 @@ Tabloom 让本地脚本通过 Chrome 向你授权的网站发送请求，只取�
 
 ## 快速上手
 
-从 [最新发布页](https://github.com/Psofa/tabloom/releases/latest) 下载文件名含 **Trial** 的 ZIP，完整解压到准备长期保留的目录。GitHub 自动生成的 Source code 压缩包只包含源码。试用包内含扩展、桌面配套程序、公开示例和中英文安装说明，无需安装 Python 或 Go。
+从 [最新发布页](https://github.com/Psofa/tabloom/releases/latest) 下载**Tabloom-1.0.0.zip**，完整解压到准备长期保留的目录。GitHub 自动生成的 Source code 压缩包只包含源码。安装包内含扩展、桌面配套程序、公开示例和中英文安装说明，无需安装 Python 或 Go。
 
 1. 在解压目录打开终端，按下表运行安装命令。安装会替换当前系统用户已有的 Tabloom 注册信息。安装后请保留目录位置。
 2. 打开 `chrome://extensions`，开启「开发者模式」，点击「加载已解压的扩展程序」，选择解压目录中的 `extension` 文件夹。
@@ -20,7 +20,7 @@ Tabloom 让本地脚本通过 Chrome 向你授权的网站发送请求，只取�
 | 运行示例 | `sh tabloom.sh demo` | `.\tabloom.cmd demo` |
 | 卸载 | `sh tabloom.sh uninstall` | `.\tabloom.cmd uninstall` |
 
-支持 Chrome 116 及以上版本，适用于搭载 Apple 芯片或 Intel 处理器的 Mac、Windows x64 和 Linux x64。试用版程序尚未经过发布者签名或公证，请保持系统安全防护开启。卸载时，先从 Chrome 移除扩展，再运行卸载命令，最后删除解压目录。
+支持 Chrome 116 及以上版本，适用于搭载 Apple 芯片或 Intel 处理器的 Mac、Windows x64 和 Linux x64。桌面配套程序尚未经过发布者签名或公证，请保持系统安全防护开启。卸载时，先从 Chrome 移除扩展，再运行卸载命令，最后删除解压目录。
 
 **访问权限**　以当前系统用户身份运行的本地程序都可以调用已启用的规则，包括修改数据或上传文件的 POST 操作。只启用你信任的规则。详见[隐私说明（英文）](PRIVACY.md)。
 
@@ -79,7 +79,7 @@ print(len(data["data"]))
 
 ## 打包
 
-运行 `python3 package_trial.py`，在 `dist/` 目录生成试用版 ZIP 和 SHA-256 校验文件。构建使用固定公钥保持扩展 ID 稳定，只包含明确列出的文件。请勿将整个工作目录、浏览器用户数据、会话文件或个人规则打包发布。
+运行 `python3 package_release.py`，在 `dist/` 目录生成正式版 ZIP 和 SHA-256 校验文件。构建使用固定公钥保持扩展 ID 稳定，只包含明确列出的文件。请勿将整个工作目录、浏览器用户数据、会话文件或个人规则打包发布。
 
 ## 测试
 
