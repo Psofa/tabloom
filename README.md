@@ -1,10 +1,12 @@
 # Tabloom
 
+**English** · [简体中文](README.zh-CN.md)
+
 Persistent, site-specific JSON queries, and a companion for local scripts. The extension uses Chrome Native Messaging. It does not export browser credentials. The companion listens only on IPv4 loopback while a session is active.
 
 ## Get started
 
-Download the **Tabloom Trial ZIP** from Releases and extract it to a permanent folder. Do not use GitHub’s automatic source archive for installation. The ZIP includes the Chrome extension, native companion, public demo and bilingual instructions. No Python or Go is required to try it.
+Download the **Tabloom Trial ZIP** from [Releases](https://github.com/Psofa/tabloom/releases/latest) and extract it to a permanent folder. Do not use GitHub’s automatic source archive for installation. The ZIP includes the Chrome extension, native companion, public demo and bilingual instructions. No Python or Go is required to try it.
 
 1. Open a terminal in the extracted folder. Run `sh tabloom.sh install` on macOS or Linux, or `.\tabloom.cmd install` in Windows PowerShell.
 2. Open `chrome://extensions`, enable Developer mode and choose **Load unpacked**. Select the extracted **extension** folder.
@@ -16,10 +18,6 @@ Supports Chrome 116+ on Apple silicon and Intel Macs, Windows x64 and Linux x64.
 **Access** — Local programs running as you can use all enabled rules, including POST operations that change data or upload files. Only enable trusted rules. See [Privacy](PRIVACY.md).
 
 ![Tabloom settings with one domain collapsed and another expanded](screenshot.png)
-
-## 中文快速上手
-
-在 Releases 中下载文件名带 Trial 的 ZIP，完整解压后打开 START-HERE.txt。内附中英文安装与卸载说明，以及无需登录的公开查询示例。各域名默认折叠，点击域名可展开查看规则。折叠不会停用规则，暂停请使用 Pause。导入并保存后，同一系统用户下的本地程序可以调用所有已启用的规则，包括写入操作。
 
 ## Local development
 
