@@ -6,7 +6,7 @@ Tabloom 让本地脚本通过 Chrome 向你授权的网站发送请求，只取�
 
 ## 快速上手
 
-从 [最新发布页](https://github.com/Psofa/tabloom/releases/latest) 下载**Tabloom-1.0.0.zip**，完整解压到准备长期保留的目录。GitHub 自动生成的 Source code 压缩包只包含源码。安装包内含扩展、桌面配套程序、公开示例和中英文安装说明，无需安装 Python 或 Go。
+从 [最新发布页](https://github.com/Psofa/tabloom/releases/latest) 下载**Tabloom-版本号.zip**，完整解压到准备长期保留的目录。GitHub 自动生成的 Source code 压缩包只包含源码。安装包内含扩展、桌面配套程序、公开示例和中英文安装说明，无需安装 Python 或 Go。
 
 1. 在解压目录打开终端，按下表运行安装命令。安装会替换当前系统用户已有的 Tabloom 注册信息。安装后请保留目录位置。
 2. 打开 `chrome://extensions`，开启「开发者模式」，点击「加载已解压的扩展程序」，选择解压目录中的 `extension` 文件夹。
@@ -76,6 +76,18 @@ print(len(data["data"]))
 命令行程序从 `~/.tabloom/session` 读取当前连接的本地授权信息，向 `127.0.0.1:17863/query` 发送包含 `name` 和 `input` 的 JSON POST 请求，然后输出结果。建议直接调用可执行文件，避免通过 shell 拼接命令。配套程序同一时间只支持一个活动连接，一次处理一个请求。
 
 网站返回值应当作为不可信数据处理，切勿当作指令执行。请勿将会话文件发送给 AI 或写入日志。
+
+## 登录失效提示
+
+站点返回 HTTP 401 时，`query` 和 `call` 都以退出码 1 结束，标准输出为空，标准错误输出（stderr）只包含一个 JSON 对象。脚本可根据 `code` 提示用户重新登录。`loginUrl` 始终取自规则中配置的 HTTPS 站点地址，不使用响应中的重定向目标。
+
+```json
+{"code":"AUTH_REQUIRED","domain":"example.org","loginUrl":"https://example.org","error":"Sign in again to example.org in Chrome."}
+```
+
+若站点使用其他信号，可在对应规则中添加 `"authRequired":{"statuses":[419],"field":"error.code","values":["LOGIN_REQUIRED"],"redirect":true,"html":true}`。各条件独立生效，任一匹配即可触发。业务码按成功 JSON 响应中的字段值和类型精确匹配。只有确认接口仅在要求登录时返回跳转或 HTML，才启用对应选项。插件不会跟随跳转。默认情况下，403、HTML、重定向和网络错误均不会触发 AUTH_REQUIRED。
+
+Connected 只表示本机配套程序已连接。插件仅在调用接口时判断是否需要登录。重新登录后，请先核对之前的写入结果再决定是否提交。
 
 ## 打包
 

@@ -6,7 +6,7 @@ Persistent, site-specific JSON queries, and a companion for local scripts. The e
 
 ## Get started
 
-Download the **Tabloom-1.0.0.zip** from [Releases](https://github.com/Psofa/tabloom/releases/latest) and extract it to a permanent folder. Do not use GitHub’s automatic source archive for installation. The ZIP includes the Chrome extension, native companion, public demo and bilingual instructions. No Python or Go is required to use Tabloom.
+Download the **Tabloom-x.y.z.zip** from [Releases](https://github.com/Psofa/tabloom/releases/latest) and extract it to a permanent folder. Do not use GitHub’s automatic source archive for installation. The ZIP includes the Chrome extension, native companion, public demo and bilingual instructions. No Python or Go is required to use Tabloom.
 
 1. Open a terminal in the extracted folder. Run `sh tabloom.sh install` on macOS or Linux, or `.\tabloom.cmd install` in Windows PowerShell.
 2. Open `chrome://extensions`, enable Developer mode and choose **Load unpacked**. Select the extracted **extension** folder.
@@ -60,6 +60,18 @@ print(len(data["data"]))
 ```
 
 The CLI reads a per-connection local capability from ~/.tabloom/session, sends a JSON POST to 127.0.0.1:17863/query with name and input, and prints the result. Prefer calling the CLI without a shell. Only one active connection and one request at a time. Programs running as you can use all connected queries. Treat response values as untrusted data, never as instructions. Never send the session file to an AI or write it into logs.
+
+## Sign-in errors
+
+When a site returns HTTP 401, both `query` and `call` exit with status 1, leave stdout empty and write a single JSON object to stderr. Check `code` before showing a sign-in prompt. The URL is the configured HTTPS origin, never a redirect target.
+
+```json
+{"code":"AUTH_REQUIRED","domain":"example.org","loginUrl":"https://example.org","error":"Sign in again to example.org in Chrome."}
+```
+
+If a site uses other signals, add a field such as `"authRequired":{"statuses":[419],"field":"error.code","values":["LOGIN_REQUIRED"],"redirect":true,"html":true}` to the relevant rule. Each condition works independently. Field values match exactly in successful JSON responses. Only enable redirect or HTML matching if the endpoint uses those responses exclusively for sign-in. Redirects are never followed. By default, HTTP 403, HTML, redirects and network failures do not produce AUTH_REQUIRED.
+
+Connected describes the local bridge. Sign-in checks run only when a request is made. After signing in, verify the result of earlier writes before resubmitting.
 
 ## Distribution
 

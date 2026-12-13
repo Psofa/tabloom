@@ -30,3 +30,28 @@ assert.equal(sent,0)
 assert.equal((await readRows(edit,JSON.stringify({id:42,title:'$id'}))).data[0].id,42)
 assert.equal(sent,1)
 console.log('Typed POST, fixed destination, validation and literal input passed')
+
+const signIn={code:'AUTH_REQUIRED',domain:'example.org',loginUrl:'https://example.org',error:'Sign in again to example.org in Chrome.'}
+const configured={...rule,authRequired:{statuses:[419],field:'meta.code',values:[88,'LOGIN_REQUIRED'],html:true,redirect:true}}
+for(const authRequired of [{statuses:[200]},{field:'meta.code'},{field:'token',values:[1]},{html:'yes'},{loginUrl:'https://other.example.org'}]){
+  assert.throws(()=>validate({...rule,authRequired}))
+}
+for(const status of [401,403,419,500]){
+  global.fetch=async()=>new Response('hidden',{status})
+  assert.deepEqual(await readRows(rule,''),status===401?signIn:{error:'HTTP '+status})
+  if(status===419)assert.deepEqual(await readRows(configured,''),signIn)
+}
+global.fetch=async()=>new Response('login',{headers:{'content-type':'text/html; charset=utf-8'}})
+assert.deepEqual(await readRows(configured,''),signIn)
+assert.equal((await readRows(rule,'')).code,undefined)
+global.fetch=async(url,opts)=>{assert.equal(opts.redirect,'manual');return Response.redirect('https://other.example.org/')}
+assert.deepEqual(await readRows(configured,''),signIn)
+for(const code of [88,'LOGIN_REQUIRED','88']){
+  global.fetch=async()=>Response.json({meta:{code},retcode:1})
+  const result=await readRows(configured,'')
+  if(code==='88')assert.equal(result.code,undefined)
+  else assert.deepEqual(result,signIn)
+}
+global.fetch=async()=>{throw Error('offline')}
+assert.equal((await readRows(configured,'')).code,undefined)
+console.log('Sign-in signals, domain, opt-in rules and false positives passed')

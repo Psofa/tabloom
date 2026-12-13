@@ -29,6 +29,10 @@ async function open(){
  const worker=ctx.serviceWorkers()[0]||await ctx.waitForEvent('serviceworker',{timeout:7000})
  console.log('worker',worker.url())
  await ctx.route(/^https:\/\/(demo|other)\.example\.org\//,r=>r.request().url().endsWith('/api/list')?r.fulfill({json:{rows:[{id:r.request().postDataJSON().id,privateField:'ignored'}]}}):r.fulfill({json:{items:[{id:7,title:'Improve keyboard navigation',hidden:'ignored'}]}}))
+ await ctx.route('https://demo.example.org/api/list',route=>{
+   if(route.request().postDataJSON().id===401)return route.fulfill({status:401,json:{privateField:'hidden'}})
+   return route.fallback()
+ })
  const panel=ctx.pages()[0]||await ctx.newPage()
  panel.on('pageerror',e=>console.error(e.message))
  await panel.goto(url)
@@ -77,6 +81,20 @@ try{
  assert.equal(await first.locator('summary span').innerText(),'1 / 1 enabled')
  assert.equal(await domains.last().locator('article').isVisible(),true)
  console.log('default collapsed and independent saved choices passed')
+ await assert.rejects(query('details','401'),err=>{
+   assert.equal(err.code,1)
+   assert.equal(err.stdout,'')
+   assert.deepEqual(JSON.parse(err.stderr),{
+     code:'AUTH_REQUIRED',domain:'demo.example.org',loginUrl:'https://demo.example.org',
+     error:'Sign in again to demo.example.org in Chrome.'
+   })
+   return true
+ })
+ await p.reload()
+ await waitReady(p,2)
+ assert.equal(await p.locator('#error').textContent(),'')
+ assert.equal(await p.locator('.domain > summary').first().textContent(),'demo.example.org1 / 1 enabled')
+ console.log('CLI sign-in JSON, unchanged connection status and domain summary passed')
  await p.screenshot({path:'dist/connected.png'})
  await p.close()
  assert.deepEqual((await query('details','9')).data,[{id:9}])

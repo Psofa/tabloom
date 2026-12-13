@@ -4,7 +4,7 @@ const el=(tag,t)=>{const x=document.createElement(tag);x.textContent=t;return x}
 let imported=null, entries=[], snapshot='', bridgeError=''
 $('install').textContent='./tabloom install '+chrome.runtime.id
 function info(r){
-  if(r.params)return JSON.stringify(r,null,2)
+  if(r.params||r.authRequired)return JSON.stringify(r,null,2)
   return r.method+' '+r.path+'\n'+(r.body?JSON.stringify(r.body)+'\n':'')+
     (r.headers?JSON.stringify(r.headers)+'\n':'')+(r.rows||'Root')+' → '+r.fields.join(', ')
 }

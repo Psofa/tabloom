@@ -36,6 +36,9 @@ type Message struct {
 	Query
 }
 type Answer struct {
+	Code      string           `json:"code,omitempty"`
+	Domain    string           `json:"domain,omitempty"`
+	LoginURL  string           `json:"loginUrl,omitempty"`
 	ID        string           `json:"id"`
 	Data      []map[string]any `json:"data,omitempty"`
 	Error     string           `json:"error,omitempty"`
@@ -169,7 +172,13 @@ func handler(token string, out io.Writer, replies <-chan Answer) http.Handler {
 				w.Header().Set("Content-Type", "application/json")
 				if a.Error != "" {
 					w.WriteHeader(422)
-					json.NewEncoder(w).Encode(map[string]string{"error": a.Error})
+					detail := map[string]string{"error": a.Error}
+					if a.Code == "AUTH_REQUIRED" && a.Domain != "" {
+						detail["code"] = a.Code
+						detail["domain"] = a.Domain
+						detail["loginUrl"] = a.LoginURL
+					}
+					json.NewEncoder(w).Encode(detail)
 					return
 				}
 				if a.Data == nil {
@@ -233,6 +242,14 @@ func query(q Query) error {
 		return e
 	}
 	defer res.Body.Close()
+	if res.StatusCode == http.StatusUnprocessableEntity {
+		// Keep stderr a single JSON document for callers that parse rule failures.
+		body, err := io.ReadAll(io.LimitReader(res.Body, 500000))
+		if err != nil {
+			return err
+		}
+		return errors.New(strings.TrimSpace(string(body)))
+	}
 	if res.StatusCode != 200 {
 		io.Copy(os.Stderr, res.Body)
 		return errors.New(res.Status)
