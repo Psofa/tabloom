@@ -46,7 +46,7 @@ Import a trusted JSON file to define a POST operation with typed parameters. Rev
 
 Run `printf '%s' '{"id":7,"title":"Example"}' | tabloom call rename`. A caller supplies only parameter values. The rule fixes the site, method, path, request structure and selected response fields. Values are substituted once, without evaluating code.
 
-- Use `id` for positive integers, `text` for nonblank strings up to 2048 characters, `issue` for keys like DEMO-1 and `issues` for comma-separated keys. Body templates support nested objects, integers, literal strings and whole-value placeholders.
+- Use `id` for positive integers, `text` for nonblank strings up to 2048 characters, `issue` for keys like DEMO-1 and `issues` for comma-separated keys. Body templates support nested objects, arrays of one to eight items, integers, literal strings and whole-value placeholders.
 - Bind numeric URL parameters with `"query":{"item_id":"id"}`. Use `"repeat":"tags"` with a `strings` parameter named tags and `$item` inside the body to send an array of objects.
 - For multipart requests replace body with `"upload":{"field":"document","param":"file"}` and declare file as `xlsx`. Supply base64 workbook data over stdin. The caller cannot pass a local file path. The workbook signature check does not validate file contents.
 - Input is limited to 8 MiB. Parameterized rules select up to 1000 rows and 32767 characters per string. The 4 MB response and 400 KB selected output limits still apply. Always check the truncated flag. A timeout or response error after sending a POST can leave the operation applied. Check site state before retrying.

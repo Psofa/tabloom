@@ -31,6 +31,20 @@ assert.equal((await readRows(edit,JSON.stringify({id:42,title:'$id'}))).data[0].
 assert.equal(sent,1)
 console.log('Typed POST, fixed destination, validation and literal input passed')
 
+// Array literals in body templates (e.g. a history list nested in each repeated item)
+const mark={...rule,method:'POST',params:{task:'id',nodes:'strings',operator:'text',time:'id'},repeat:'nodes',
+  body:{command:'update',payload:{task_id:'$task',node_id:'$item',history:[{event:'execute',operator:'$operator',time:'$time'}]}}}
+for(const bad of [{body:{list:[]}},{body:{list:[1,2,3,4,5,6,7,8,9]}},{body:{list:['$unknown']}},{body:{list:[[[[[[[1]]]]]]]}},{params:{task:'id',nodes:'strings',operator:'text',time:'id',extra:'text'}}])
+  assert.throws(()=>validate({...mark,...bad}))
+global.fetch=async(url,opts)=>{
+  assert.deepEqual(JSON.parse(opts.body),[
+    {command:'update',payload:{task_id:7,node_id:'a',history:[{event:'execute',operator:'me',time:1700000000}]}},
+    {command:'update',payload:{task_id:7,node_id:'b',history:[{event:'execute',operator:'me',time:1700000000}]}}])
+  return Response.json({items:[{id:1}]})
+}
+assert.ok(!(await readRows(validate(mark),JSON.stringify({task:7,nodes:['a','b'],operator:'me',time:1700000000}))).error)
+console.log('Array literals in POST templates passed')
+
 const signIn={code:'AUTH_REQUIRED',domain:'example.org',loginUrl:'https://example.org',error:'Sign in again to example.org in Chrome.'}
 const configured={...rule,authRequired:{statuses:[419],field:'meta.code',values:[88,'LOGIN_REQUIRED'],html:true,redirect:true}}
 for(const authRequired of [{statuses:[200]},{field:'meta.code'},{field:'token',values:[1]},{html:'yes'},{loginUrl:'https://other.example.org'}]){

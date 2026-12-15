@@ -31,6 +31,9 @@ export function checkTemplate(r,field){
     if(depth>6)fail()
     if(object(v)){
       for(const [k,x] of Object.entries(v)){if(!key(k))fail();visit(x,depth+1)}
+    }else if(Array.isArray(v)){
+      if(!v.length||v.length>8)fail()
+      for(const x of v)visit(x,depth+1)
     }else if(typeof v==='string'&&v.startsWith('$')){
       const k=v.slice(1)
       if(k==='item'&&r.repeat)used.add(k)
@@ -62,6 +65,7 @@ export function render(r,input,url,opts){
   }
   function fill(v,item){
     if(object(v))return Object.fromEntries(Object.entries(v).map(([k,x])=>[k,fill(x,item)]))
+    if(Array.isArray(v))return v.map(x=>fill(x,item))
     if(typeof v==='string'&&v.startsWith('$'))return v==='$item'?item:args[v.slice(1)]
     return v
   }
